@@ -1,0 +1,27 @@
+{
+  "name": "@dsp-command/sacramento-data",
+  "version": "0.1.0",
+  "description": "DSP Command Central - Sacramento Dummy Data Generation for Demo Environment",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "generate:drivers": "ts-node src/scripts/generate-drivers.ts",
+    "generate:routes": "ts-node src/scripts/generate-routes.ts",
+    "generate:addresses": "ts-node src/scripts/generate-addresses.ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@dsp-command/shared-types": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

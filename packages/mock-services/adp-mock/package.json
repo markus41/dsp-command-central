@@ -1,0 +1,23 @@
+{
+  "name": "@dsp-command/adp-mock",
+  "version": "0.1.0",
+  "description": "DSP Command Central - ADP Workforce Mock Service for Demo Environment",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@dsp-command/shared-types": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

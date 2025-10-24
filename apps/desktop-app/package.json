@@ -1,0 +1,38 @@
+{
+  "name": "@dsp-command/desktop-app",
+  "version": "0.1.0",
+  "description": "DSP Command Central - Electron Desktop App (Cortex Scraping)",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "electron-forge start",
+    "build": "electron-forge make",
+    "start": "electron dist/main.js",
+    "package": "electron-forge package",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist out"
+  },
+  "dependencies": {
+    "electron": "^28.0.0",
+    "puppeteer": "^21.6.1",
+    "electron-store": "^8.1.0",
+    "socket.io-client": "^4.6.1"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.2.0",
+    "@electron-forge/maker-squirrel": "^7.2.0",
+    "@electron-forge/maker-zip": "^7.2.0",
+    "@electron-forge/maker-deb": "^7.2.0",
+    "@electron-forge/maker-rpm": "^7.2.0",
+    "@types/node": "^20.10.4",
+    "typescript": "^5.3.3",
+    "jest": "^29.7.0",
+    "eslint": "^8.55.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

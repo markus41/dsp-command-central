@@ -1,0 +1,24 @@
+{
+  "name": "@dsp-command/cortex-mock",
+  "version": "0.1.0",
+  "description": "DSP Command Central - Cortex Mock Service for Demo Environment",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@dsp-command/shared-types": "workspace:*",
+    "@dsp-command/sacramento-data": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
