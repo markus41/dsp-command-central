@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Notion-GitHub Documentation Sync Configuration",
+  "description": "Establish bidirectional sync rules to support knowledge continuity between repository and Notion workspace",
+  "syncDirection": "github-to-notion",
+  "schedule": "on-push",
+  "databases": {
+    "knowledgeVault": {
+      "id": "13b5e9de-2dd1-45ec-839a-4f3d50cd8d06",
+      "name": "Software & Cost Tracker",
+      "purpose": "Query proxy for Knowledge Vault entries"
+    },
+    "exampleBuilds": {
+      "id": "a1cd1528-971d-4873-a176-5e93b93555f6",
+      "name": "Example Builds",
+      "purpose": "Link technical documentation to build entries"
+    }
+  },
+  "syncPaths": [
+    {
+      "source": "README.md",
+      "destination": "Knowledge Vault",
+      "title": "📘 DSP Command Central - Project Overview",
+      "contentType": "Project Documentation",
+      "tags": ["Overview", "Getting Started", "Architecture"]
+    },
+    {
+      "source": "infra/README.md",
+      "destination": "Knowledge Vault",
+      "title": "☁️ Azure Infrastructure Guide",
+      "contentType": "Infrastructure Documentation",
+      "tags": ["Azure", "Bicep", "Infrastructure as Code"]
+    },
+    {
+      "source": "apps/backend-api/README.md",
+      "destination": "Knowledge Vault",
+      "title": "🔧 Backend API Documentation",
+      "contentType": "Technical Documentation",
+      "tags": ["NestJS", "PostgreSQL", "WebSocket", "API"]
+    },
+    {
+      "source": "apps/web-dashboard/README.md",
+      "destination": "Knowledge Vault",
+      "title": "🖥️ Web Dashboard Documentation",
+      "contentType": "Technical Documentation",
+      "tags": ["Next.js", "React", "Tailwind", "shadcn/ui"]
+    },
+    {
+      "source": "apps/mobile-app/README.md",
+      "destination": "Knowledge Vault",
+      "title": "📱 Mobile App Documentation",
+      "contentType": "Technical Documentation",
+      "tags": ["React Native", "Expo", "Mobile", "GPS"]
+    }
+  ],
+  "formatting": {
+    "preserveCodeBlocks": true,
+    "convertTables": true,
+    "embedImages": false,
+    "linkToGitHub": true
+  },
+  "metadata": {
+    "addLastSyncedField": true,
+    "addGitHubSourceLink": true,
+    "addCommitHash": true,
+    "addAuthorInfo": false
+  },
+  "conflictResolution": {
+    "strategy": "github-wins",
+    "backupBeforeOverwrite": true,
+    "notifyOnConflict": false
+  }
+}
