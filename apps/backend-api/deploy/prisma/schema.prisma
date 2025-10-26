@@ -1,0 +1,213 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      UserRole @default(DISPATCHER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Dummy data flag
+  isDummyData Boolean @default(false) @map("_isDummyData")
+
+  @@map("users")
+}
+
+enum UserRole {
+  OWNER
+  DISPATCHER
+  DRIVER
+  ADMIN
+}
+
+model Driver {
+  id                String   @id @default(uuid())
+  employeeId        String   @unique // DA-001, DA-002, etc.
+  name              String
+  email             String   @unique
+  phone             String
+  status            DriverStatus @default(ACTIVE)
+  hireDate          DateTime
+  tenureMonths      Int
+  performanceTier   PerformanceTier
+  specializations   String[] // ["Elk Grove", "Rescue Operations"]
+
+  // Performance metrics
+  avgStopsPerHour       Float @default(18.0)
+  routeCompletionRate   Float @default(0.92)
+  customerSatisfaction  Float @default(4.5)
+  rescuesNeeded         Float @default(0.10)
+  rescuesProvided       Int   @default(0)
+
+  // Relationships
+  routes          Route[]
+  vtoOffers       VTOOffer[]
+  rescuesGiven    RescueAssignment[] @relation("RescueDriver")
+  rescuesReceived RescueAssignment[] @relation("StruggleDriver")
+
+  // Dummy data flag
+  isDummyData Boolean @default(false) @map("_isDummyData")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("drivers")
+}
+
+enum DriverStatus {
+  ACTIVE
+  AVAILABLE
+  ON_ROUTE
+  OFF_DUTY
+  INACTIVE
+}
+
+enum PerformanceTier {
+  TOP
+  AVERAGE
+  STRUGGLING
+}
+
+model Route {
+  id                  String      @id @default(uuid())
+  routeCode           String      @unique // DSC5-CX-1
+  date                DateTime    @db.Date
+  driverId            String
+  driver              Driver      @relation(fields: [driverId], references: [id])
+  area                String      // "Elk Grove", "Rancho Cordova", "Galt"
+  status              RouteStatus @default(NOT_STARTED)
+
+  // Route details
+  totalStops          Int
+  completedStops      Int         @default(0)
+  totalPackages       Int
+  completedPackages   Int         @default(0)
+
+  // Location tracking
+  currentLat          Float?
+  currentLng          Float?
+
+  // Performance tracking
+  startTime           DateTime?
+  estimatedCompletion String?
+  behindSchedule      Int         @default(0)
+  statusColor         RouteColor  @default(GREEN)
+  lastUpdated         DateTime    @default(now())
+
+  // Relationships
+  rescueAssignments   RescueAssignment[]
+
+  // Dummy data flag
+  isDummyData Boolean @default(false) @map("_isDummyData")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("routes")
+  @@index([date, driverId])
+  @@index([status])
+}
+
+enum RouteStatus {
+  NOT_STARTED
+  LOADING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum RouteColor {
+  GREEN
+  YELLOW
+  RED
+}
+
+model VTOOffer {
+  id              String        @id @default(uuid())
+  routeId         String
+  driverId        String
+  driver          Driver        @relation(fields: [driverId], references: [id])
+  reason          String
+  offeredBy       String
+  offeredAt       DateTime      @default(now())
+  expiresAt       DateTime
+  status          VTOStatus     @default(PENDING)
+  acceptedAt      DateTime?
+  replacementDriverId String?
+
+  // Dummy data flag
+  isDummyData Boolean @default(false) @map("_isDummyData")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("vto_offers")
+  @@index([driverId, status])
+}
+
+enum VTOStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+}
+
+model RescueAssignment {
+  id                      String   @id @default(uuid())
+  struggleRouteId         String
+  struggleRoute           Route    @relation(fields: [struggleRouteId], references: [id])
+  struggleDriverId        String
+  struggleDriver          Driver   @relation("StruggleDriver", fields: [struggleDriverId], references: [id])
+  rescueDriverId          String
+  rescueDriver            Driver   @relation("RescueDriver", fields: [rescueDriverId], references: [id])
+  estimatedPackages       Int
+  reason                  String
+  assignedAt              DateTime @default(now())
+  completedAt             DateTime?
+  successful              Boolean  @default(false)
+  transferLocationLat     Float?
+  transferLocationLng     Float?
+  estimatedArrivalTime    DateTime?
+
+  // Dummy data flag
+  isDummyData Boolean @default(false) @map("_isDummyData")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("rescue_assignments")
+  @@index([struggleDriverId])
+  @@index([rescueDriverId])
+}
+
+model Address {
+  id          String   @id @default(uuid())
+  street      String
+  city        String
+  state       String   @default("CA")
+  zipCode     String
+  lat         Float
+  lng         Float
+  area        String   // "Elk Grove", "Rancho Cordova", "Galt"
+
+  // Dummy data flag
+  isDummyData Boolean @default(false) @map("_isDummyData")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("addresses")
+  @@index([area])
+}

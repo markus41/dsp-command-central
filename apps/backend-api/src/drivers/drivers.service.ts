@@ -15,7 +15,8 @@ export class DriversService {
     return this.prisma.driver.create({
       data: {
         ...dto,
-        tenureMonths: this.calculateTenureMonths(dto.hireDate),
+        hireDate: new Date(dto.hireDate),
+        tenureMonths: this.calculateTenureMonths(new Date(dto.hireDate)),
       },
     });
   }

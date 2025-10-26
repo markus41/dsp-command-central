@@ -14,7 +14,7 @@ param environmentName string = 'dev'
 param location string = 'westus2'
 
 @description('Unique project suffix for resource naming')
-param projectSuffix string = uniqueString(subscription().subscriptionId, resourceGroup().name)
+param projectSuffix string = uniqueString(subscription().subscriptionId, 'dsp-command')
 
 @description('Database administrator password')
 @secure()

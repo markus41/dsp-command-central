@@ -89,3 +89,7 @@ temp/
 *.env.vault
 secrets.*
 credentials.*
+
+# Deployment artifacts (build outputs)
+*.tar.gz
+*.zip

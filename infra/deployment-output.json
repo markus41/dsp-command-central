@@ -1,0 +1,442 @@
+WARNING: C:\Users\MarkusAhling\Notion\dsp-command-central\infra\modules\redis.bicep(37,28) : Warning outputs-should-not-contain-secrets: Outputs should not contain secrets. Found possible secret: function 'listKeys' [https://aka.ms/bicep/linter-diagnostics#outputs-should-not-contain-secrets]
+C:\Users\MarkusAhling\Notion\dsp-command-central\infra\main.bicep(166,5) : Warning no-unnecessary-dependson: Remove unnecessary dependsOn entry 'keyVault'. [https://aka.ms/bicep/linter-diagnostics#no-unnecessary-dependson]
+C:\Users\MarkusAhling\Notion\dsp-command-central\infra\main.bicep(167,5) : Warning no-unnecessary-dependson: Remove unnecessary dependsOn entry 'postgres'. [https://aka.ms/bicep/linter-diagnostics#no-unnecessary-dependson]
+C:\Users\MarkusAhling\Notion\dsp-command-central\infra\main.bicep(168,5) : Warning no-unnecessary-dependson: Remove unnecessary dependsOn entry 'redis'. [https://aka.ms/bicep/linter-diagnostics#no-unnecessary-dependson]
+C:\Users\MarkusAhling\Notion\dsp-command-central\infra\main.bicep(193,5) : Warning no-unnecessary-dependson: Remove unnecessary dependsOn entry 'keyVault'. [https://aka.ms/bicep/linter-diagnostics#no-unnecessary-dependson]
+
+{
+  "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/providers/Microsoft.Resources/deployments/dsp-demo-deployment-20251026-115240",
+  "location": "westus2",
+  "name": "dsp-demo-deployment-20251026-115240",
+  "properties": {
+    "correlationId": "09ba1b42-690d-4028-8186-ae7ba7c58137",
+    "debugSetting": null,
+    "dependencies": [
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev",
+            "resourceName": "rg-dsp-command-dev",
+            "resourceType": "Microsoft.Resources/resourceGroups"
+          }
+        ],
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/log-analytics-deployment",
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceName": "log-analytics-deployment",
+        "resourceType": "Microsoft.Resources/deployments"
+      },
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/log-analytics-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "log-analytics-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev",
+            "resourceName": "rg-dsp-command-dev",
+            "resourceType": "Microsoft.Resources/resourceGroups"
+          },
+          {
+            "apiVersion": "2025-04-01",
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/log-analytics-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "log-analytics-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          }
+        ],
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/app-insights-deployment",
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceName": "app-insights-deployment",
+        "resourceType": "Microsoft.Resources/deployments"
+      },
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev",
+            "resourceName": "rg-dsp-command-dev",
+            "resourceType": "Microsoft.Resources/resourceGroups"
+          }
+        ],
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/key-vault-deployment",
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceName": "key-vault-deployment",
+        "resourceType": "Microsoft.Resources/deployments"
+      },
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev",
+            "resourceName": "rg-dsp-command-dev",
+            "resourceType": "Microsoft.Resources/resourceGroups"
+          }
+        ],
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/postgres-deployment",
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceName": "postgres-deployment",
+        "resourceType": "Microsoft.Resources/deployments"
+      },
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev",
+            "resourceName": "rg-dsp-command-dev",
+            "resourceType": "Microsoft.Resources/resourceGroups"
+          }
+        ],
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/redis-deployment",
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceName": "redis-deployment",
+        "resourceType": "Microsoft.Resources/deployments"
+      },
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev",
+            "resourceName": "rg-dsp-command-dev",
+            "resourceType": "Microsoft.Resources/resourceGroups"
+          }
+        ],
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/app-service-plan-deployment",
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceName": "app-service-plan-deployment",
+        "resourceType": "Microsoft.Resources/deployments"
+      },
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/app-insights-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "app-insights-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/app-service-plan-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "app-service-plan-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/key-vault-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "key-vault-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/postgres-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "postgres-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/redis-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "redis-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev",
+            "resourceName": "rg-dsp-command-dev",
+            "resourceType": "Microsoft.Resources/resourceGroups"
+          },
+          {
+            "apiVersion": "2025-04-01",
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/app-service-plan-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "app-service-plan-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "apiVersion": "2025-04-01",
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/app-insights-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "app-insights-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "apiVersion": "2025-04-01",
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/postgres-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "postgres-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "apiVersion": "2025-04-01",
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/redis-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "redis-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "apiVersion": "2025-04-01",
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/key-vault-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "key-vault-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          }
+        ],
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/backend-app-deployment",
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceName": "backend-app-deployment",
+        "resourceType": "Microsoft.Resources/deployments"
+      },
+      {
+        "dependsOn": [
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/app-insights-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "app-insights-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/app-service-plan-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "app-service-plan-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/backend-app-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "backend-app-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/key-vault-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "key-vault-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev",
+            "resourceName": "rg-dsp-command-dev",
+            "resourceType": "Microsoft.Resources/resourceGroups"
+          },
+          {
+            "apiVersion": "2025-04-01",
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/app-service-plan-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "app-service-plan-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "apiVersion": "2025-04-01",
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/app-insights-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "app-insights-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          },
+          {
+            "apiVersion": "2025-04-01",
+            "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/key-vault-deployment",
+            "resourceGroup": "rg-dsp-command-dev",
+            "resourceName": "key-vault-deployment",
+            "resourceType": "Microsoft.Resources/deployments"
+          }
+        ],
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Resources/deployments/web-app-deployment",
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceName": "web-app-deployment",
+        "resourceType": "Microsoft.Resources/deployments"
+      }
+    ],
+    "diagnostics": null,
+    "duration": "PT19M14.005204S",
+    "error": null,
+    "extensions": null,
+    "mode": "Incremental",
+    "onErrorDeployment": null,
+    "outputResources": [
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev",
+        "identifiers": null,
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Cache/redis/redis-dsp-dev-uzfvwvofcfmmc",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-dsp-dev-uzfvwvofcfmmc",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-dsp-dev-uzfvwvofcfmmc/databases/dsp_command",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-dsp-dev-uzfvwvofcfmmc/firewallRules/AllowAzureServices",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Insights/components/appi-dsp-dev",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.KeyVault/vaults/kv-dsp-dev-uzfvwv",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.KeyVault/vaults/kv-dsp-dev-uzfvwv/accessPolicies/add",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.OperationalInsights/workspaces/log-dsp-dev",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Web/serverfarms/asp-dsp-command-dev",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Web/sites/app-dsp-backend-dev-uzfvwvofcfmmc",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      },
+      {
+        "apiVersion": null,
+        "extension": null,
+        "id": "/subscriptions/cfacbbe8-a2a3-445f-a188-68b3b35f0c84/resourceGroups/rg-dsp-command-dev/providers/Microsoft.Web/sites/app-dsp-web-dev-uzfvwvofcfmmc",
+        "identifiers": null,
+        "resourceGroup": "rg-dsp-command-dev",
+        "resourceType": null
+      }
+    ],
+    "outputs": {
+      "appInsightsInstrumentationKey": {
+        "type": "String",
+        "value": "0f1ac133-a4ab-4e4b-bdd2-828f5ff6cc08"
+      },
+      "backendAppUrl": {
+        "type": "String",
+        "value": "https://app-dsp-backend-dev-uzfvwvofcfmmc.azurewebsites.net"
+      },
+      "keyVaultUri": {
+        "type": "String",
+        "value": "https://kv-dsp-dev-uzfvwv.vault.azure.net/"
+      },
+      "postgresServerFqdn": {
+        "type": "String",
+        "value": "psql-dsp-dev-uzfvwvofcfmmc.postgres.database.azure.com"
+      },
+      "redisHostName": {
+        "type": "String",
+        "value": "redis-dsp-dev-uzfvwvofcfmmc.redis.cache.windows.net"
+      },
+      "resourceGroupName": {
+        "type": "String",
+        "value": "rg-dsp-command-dev"
+      },
+      "webAppUrl": {
+        "type": "String",
+        "value": "https://app-dsp-web-dev-uzfvwvofcfmmc.azurewebsites.net"
+      }
+    },
+    "parameters": {
+      "databasePassword": {
+        "type": "SecureString"
+      },
+      "environmentName": {
+        "type": "String",
+        "value": "dev"
+      },
+      "location": {
+        "type": "String",
+        "value": "westus2"
+      },
+      "projectSuffix": {
+        "type": "String",
+        "value": "uzfvwvofcfmmc"
+      }
+    },
+    "parametersLink": null,
+    "providers": [
+      {
+        "id": null,
+        "namespace": "Microsoft.Resources",
+        "providerAuthorizationConsentState": null,
+        "registrationPolicy": null,
+        "registrationState": null,
+        "resourceTypes": [
+          {
+            "aliases": null,
+            "apiProfiles": null,
+            "apiVersions": null,
+            "capabilities": null,
+            "defaultApiVersion": null,
+            "locationMappings": null,
+            "locations": [
+              "westus2"
+            ],
+            "properties": null,
+            "resourceType": "resourceGroups",
+            "zoneMappings": null
+          },
+          {
+            "aliases": null,
+            "apiProfiles": null,
+            "apiVersions": null,
+            "capabilities": null,
+            "defaultApiVersion": null,
+            "locationMappings": null,
+            "locations": [
+              null
+            ],
+            "properties": null,
+            "resourceType": "deployments",
+            "zoneMappings": null
+          }
+        ]
+      }
+    ],
+    "provisioningState": "Succeeded",
+    "templateHash": "17791382882799762057",
+    "templateLink": null,
+    "timestamp": "2025-10-26T19:12:00.106117+00:00",
+    "validatedResources": null,
+    "validationLevel": null
+  },
+  "tags": null,
+  "type": "Microsoft.Resources/deployments"
+}

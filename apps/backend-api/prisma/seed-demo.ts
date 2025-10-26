@@ -292,7 +292,7 @@ async function main() {
   console.log('🚨 Creating rescue assignments...');
   const redRoutes = routes.filter(r => r.statusColor === 'RED');
   const rescueCount = Math.min(3, redRoutes.length);
-  const rescueAssignments = [];
+  const rescueAssignments: any[] = [];
 
   for (let i = 0; i < rescueCount; i++) {
     const struggleRoute = redRoutes[i];
